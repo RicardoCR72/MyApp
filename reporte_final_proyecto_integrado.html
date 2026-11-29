@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Final de Proyecto Integrado - MiApp</title>
+<style>
+  @page {
+    size: A4;
+    margin: 1.3cm 1.2cm 1.3cm 1.2cm;
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.4;
+    font-size: 9pt;
+    margin: 0;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .header-card h1 {
+    margin: 0 0 3px;
+    font-size: 15pt;
+    font-weight: 800;
+    color: #38bdf8;
+  }
+  .header-card .subtitle {
+    margin: 0;
+    font-size: 9.5pt;
+    color: #cbd5e1;
+  }
+  h2 {
+    color: #0f172a;
+    font-size: 11pt;
+    font-weight: 800;
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 3px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    font-size: 8pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .badge-check {
+    color: #059669;
+    font-weight: 800;
+  }
+  .code-pill {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 7.5pt;
+    color: #0369a1;
+  }
+  pre.code-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 7.5pt;
+    line-height: 1.35;
+    overflow: hidden;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-card">
+  <h1>INFORME TÉCNICO DE CIERRE Y CONSOLIDACIÓN DEL PROYECTO</h1>
+  <p class="subtitle">GeoSport Radar (MiApp) · Ionic 9 + Angular 22 · Capacitor 8 · Sensores MEMS · Motor de Reglas</p>
+</div>
+
+<h2>1. Descripción de la Aplicación Integrada</h2>
+<p>La aplicación fusiona cinco módulos de negocio y hardware en pestañas:</p>
+<ul>
+  <li><strong>Tab 1 (Sesión):</strong> Autenticación con acceso directo en 'Modo Demo'.</li>
+  <li><strong>Tab 2 (Usuarios):</strong> Gestión administrativa de perfiles.</li>
+  <li><strong>Tab 3 (Oráculo):</strong> Analítica deportiva y predicciones.</li>
+  <li><strong>Tab 4 (Mapa & Leafmap):</strong> Visualización dual Leaflet y capas satelitales procesadas con Leafmap en Python.</li>
+  <li><strong>Tab 5 (Contexto & Sensores):</strong> Motor reactivo de Reglas de Decisión, laboratorio MEMS (acelerómetro, giroscopio 3D, vibración, batería) y radar de sedes deportivas por Haversine.</li>
+</ul>
+
+<h2>2. Lista de Pruebas Realizadas y Validación</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 8%;">ID</th>
+      <th style="width: 25%;">Módulo / Función</th>
+      <th style="width: 27%;">Condición de Entrada</th>
+      <th style="width: 25%;">Comportamiento Verificado</th>
+      <th style="width: 15%;">Resultado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>T1</strong></td>
+      <td>Autenticación</td>
+      <td>Pulsar 'Modo Demo'</td>
+      <td>Acceso directo a módulos sin credenciales</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T2</strong></td>
+      <td>Geolocalización GNSS</td>
+      <td>Permiso de ubicación activo</td>
+      <td>Lectura decimal con 6 dígitos y Haversine</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T3</strong></td>
+      <td>Mapeo Leafmap</td>
+      <td>Conmutar selector satelital</td>
+      <td>Visualización Esri sin error 403</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T4</strong></td>
+      <td>Acelerómetro Triaxial</td>
+      <td>Movimiento del móvil</td>
+      <td>Muestreo a 60 Hz de ejes X, Y, Z y |A|</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T5</strong></td>
+      <td>Giroscopio & Nivel 3D</td>
+      <td>Inclinación Pitch/Roll</td>
+      <td>Nivel de burbuja reactivo con mira</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T6</strong></td>
+      <td>Detector de Sacudida</td>
+      <td>Agitar móvil (|A| > 15 m/s²)</td>
+      <td>Contador + pulso háptico de vibración</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T7</strong></td>
+      <td>Batería y PMIC</td>
+      <td>Consulta a BatteryManager</td>
+      <td>Porcentaje y estado de cargador</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+    <tr>
+      <td><strong>T8</strong></td>
+      <td>Motor de Reglas</td>
+      <td>Escenarios 1, 2 y 3</td>
+      <td>Activación de VIP Fan, Offline y Eco</td>
+      <td><span class="badge-check">✓ EXITOSA</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Tabla de Errores Encontrados</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 8%;">ID</th>
+      <th style="width: 25%;">Error Identificado</th>
+      <th style="width: 30%;">Causa Raíz Técnica</th>
+      <th style="width: 22%;">Impacto</th>
+      <th style="width: 15%;">Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>E1</strong></td>
+      <td>HTTP 403 Access Blocked</td>
+      <td>OpenStreetMap bloquea WebViews móviles</td>
+      <td>Mosaicos de mapa bloqueados</td>
+      <td><span class="badge-check">RESUELTO</span></td>
+    </tr>
+    <tr>
+      <td><strong>E2</strong></td>
+      <td>ERR_CONNECTION_REFUSED</td>
+      <td>Uso de 'localhost' en navegador del celular</td>
+      <td>No abría servidor web desde móvil</td>
+      <td><span class="badge-check">RESUELTO</span></td>
+    </tr>
+    <tr>
+      <td><strong>E3</strong></td>
+      <td>JAVA_HOME no configurado</td>
+      <td>Falta de ruta de JDK en variables de sesión</td>
+      <td>Gradle no compilaba el APK</td>
+      <td><span class="badge-check">RESUELTO</span></td>
+    </tr>
+    <tr>
+      <td><strong>E4</strong></td>
+      <td>Saturación motor háptico</td>
+      <td>Lectura a 60 Hz sin debounce de sacudida</td>
+      <td>UI congelada al agitar el móvil</td>
+      <td><span class="badge-check">RESUELTO</span></td>
+    </tr>
+    <tr>
+      <td><strong>E5</strong></td>
+      <td>Falta de señal GPS</td>
+      <td>Pruebas en interiores o emuladores</td>
+      <td>Espera indefinida de coordenadas</td>
+      <td><span class="badge-check">RESUELTO</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Correcciones Técnicas Aplicadas</h2>
+<ul>
+  <li><strong>Solución E1 (Mapas):</strong> Migración a servidores globales de <code>Esri ArcGIS</code> libres de políticas restrictivas 403.</li>
+  <li><strong>Solución E2 (Red Móvil):</strong> Despliegue en <code>0.0.0.0:8100</code> accesible mediante la IP local de la computadora (<code>192.168.1.93</code>).</li>
+  <li><strong>Solución E3 (Gradle):</strong> Automatización de <code>JAVA_HOME</code> hacia el JBR de Android Studio para compilación exitosa del APK.</li>
+  <li><strong>Solución E4 (Debounce Háptico):</strong> Ventana de protección temporal de 600 ms en <code>SensorService</code> evitando saturación física del vibrador.</li>
+  <li><strong>Solución E5 (Resiliencia GPS):</strong> Inyección de presets geográficos (Durango, Azteca, Dallas) para validación en cualquier entorno.</li>
+</ul>
+
+<h2>5. Identificación de Código Generado con Asistencia de IA</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Módulo Fuente</th>
+      <th>Tipo</th>
+      <th>% IA</th>
+      <th>Aporte de la IA</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>context-rules.service.ts</code></td>
+      <td>Servicio Angular</td>
+      <td>95%</td>
+      <td>Motor de reglas reactivo en RxJS con operador <code>combineLatest</code> y simulador de 3 escenarios.</td>
+    </tr>
+    <tr>
+      <td><code>sensor.service.ts</code></td>
+      <td>Servicio Hardware</td>
+      <td>90%</td>
+      <td>Lectura de acelerómetro triaxial, giroscopio 3D, filtro de sacudida con debounce y fallbacks Web APIs.</td>
+    </tr>
+    <tr>
+      <td><code>geo.service.ts</code></td>
+      <td>Servicio Geoespacial</td>
+      <td>85%</td>
+      <td>Fórmula matemática de Haversine para ordenamiento kilométrico de estadios.</td>
+    </tr>
+    <tr>
+      <td><code>tab5/ (ts, html, scss)</code></td>
+      <td>Vistas y Controladores</td>
+      <td>90%</td>
+      <td>Nivel de burbuja interactivo con mira, HUD Dark Mode y visualización reactiva de reglas.</td>
+    </tr>
+    <tr>
+      <td><code>generate_leafmap.py</code></td>
+      <td>Backend Python</td>
+      <td>100%</td>
+      <td>Generación con <code>leafmap.Map</code>, capas híbridas y exportación a assets seguros.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Código Incorrecto Sugerido por IA vs Código Corregido</h2>
+<p><strong>A. Código Incorrecto Inicial (Saturaba el Motor Háptico a 60 Hz):</strong></p>
+<pre class="code-box">
+// INCORRECTO: Sin debounce, dispara decenas de vibraciones por segundo
+window.addEventListener('devicemotion', (event) => {
+  const mag = Math.sqrt(event.acceleration.x**2 + event.acceleration.y**2 + event.acceleration.z**2);
+  if (mag > 15) {
+    this.shakeCount++;
+    Haptics.impact({ style: ImpactStyle.Heavy }); // Bloquea el actuador físico
+  }
+});
+</pre>
+
+<p><strong>B. Código Corregido y Validado en Producción (<code>sensor.service.ts</code>):</strong></p>
+<pre class="code-box">
+// CORREGIDO: Filtro con ventana temporal de 600 ms
+private lastShakeTimestamp = 0;
+private readonly SHAKE_THRESHOLD = 15.0;
+private readonly SHAKE_DEBOUNCE_MS = 600;
+
+private processMotionVector(x: number, y: number, z: number) {
+  const magnitude = Math.sqrt(x*x + y*y + z*z);
+  const now = Date.now();
+  if (magnitude > this.SHAKE_THRESHOLD && (now - this.lastShakeTimestamp > this.SHAKE_DEBOUNCE_MS)) {
+    this.lastShakeTimestamp = now;
+    this.shakeCountSubject.next(this.shakeCountSubject.value + 1);
+    this.triggerHaptic('heavy'); // Un solo pulso atómico limpio
+  }
+}
+</pre>
+
+<h2>7. Repositorio Actualizado</h2>
+<p>El proyecto se encuentra totalmente sincronizado en GitHub: <br>
+<strong>https://github.com/RicardoCR72/MyApp.git</strong> (Rama <code>master</code>, commit <code>181c75a</code>, <em>working tree clean</em>).</p>
+
+<h2>8. APK Preliminar y Disponible</h2>
+<p>Binario nativo compilado en modo Debug: <br>
+<strong>MiApp-GeoSport.apk</strong> (5.68 MB) &bull; Ubicado en tu escritorio en: <br>
+<code>D:\Rich\Escritorio\MiApp-GeoSport.apk</code> &bull; Descarga local: <code>http://192.168.1.93:8100/MiApp-GeoSport.apk</code></p>
+
+</body>
+</html>
