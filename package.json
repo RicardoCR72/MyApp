@@ -1,7 +1,7 @@
 {
   "name": "geosport-radar-app",
-  "version": "1.0.0",
-  "description": "Aplicación de Geolocalización, Mapas Leaflet y Radar de Sedes Deportivas",
+  "version": "3.0.0",
+  "description": "MiApp v3.0 - Oráculo Deportivo, Geolocalización Leafmap, Sensores MEMS y Motor de Reglas de Contexto",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0 --port 8100",

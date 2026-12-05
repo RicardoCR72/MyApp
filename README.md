@@ -1,210 +1,140 @@
-# Oráculo Deportivo · MiApp (Ionic + Angular + Capacitor)
+# MiApp · GeoSport Radar v3.0 (Ionic + Angular + Capacitor)
 
-Aplicación móvil híbrida y multiplataforma para consultar proyecciones deportivas de **MLB** y **NFL**, administrar usuarios mediante un servicio web REST en PHP/MySQL, con persistencia local resiliente, sincronización offline, elementos multimedia interactivos y paquete Android APK listo para distribución.
+**Versión:** `3.0.0`  
+**Stack:** Ionic 9 · Angular 22 (NgModules) · TypeScript 6 · Capacitor 8 · PHP 8 / MySQL · Python (`leafmap`)  
+**Repositorio:** `https://github.com/RicardoCR72/MyApp.git`
 
----
-
-## 📋 Matriz de Cumplimiento de Requisitos
-
-| # | Requisito Solicitado | Estado | Implementación y Evidencia en el Código |
-|---|---|:---:|---|
-| **1** | **Arquitectura Cliente-Servidor** | ✅ **Cumplido** | Cliente móvil Ionic/Angular/Capacitor en [`src/`](src/) y Servidor Web REST PHP/Apache/MySQL en [`backend/php-api/`](backend/php-api/). Documentado en [`docs/cliente-movil-servicio-web.md`](docs/cliente-movil-servicio-web.md). |
-| **2** | **API REST** | ✅ **Cumplido** | Endpoints HTTP con métodos GET, POST, PUT, PATCH, DELETE y OPTIONS con payloads JSON y Bearer Token en [`backend/php-api/`](backend/php-api/) (`login.php`, `users.php`, `predictions.php`). |
-| **3** | **CRUD remoto** | ✅ **Cumplido** | Operaciones Create (POST 201), Read (GET 200), Update (PUT/PATCH 200) y Delete (DELETE 200) integradas en [`src/app/services/user.service.ts`](src/app/services/user.service.ts) y vista interactiva en [`src/app/tab2/tab2.page.ts`](src/app/tab2/tab2.page.ts). |
-| **4** | **Persistencia local** | ✅ **Cumplido** | Almacenamiento local mediante `@capacitor/preferences` en [`src/app/services/cache.service.ts`](src/app/services/cache.service.ts) y [`src/app/services/auth.service.ts`](src/app/services/auth.service.ts) para sesión, usuarios y predicciones. |
-| **5** | **Sincronización** | ✅ **Cumplido** | [`src/app/services/sync.service.ts`](src/app/services/sync.service.ts) con listeners reactivos `online`/`offline`, banner dinámico en [`TabsPage`](src/app/tabs/tabs.page.html) y re-sincronización automática de datos al recuperar conexión. |
-| **6** | **Manejo de errores de red** | ✅ **Cumplido** | Detección de pérdida de red, diagnósticos técnicos en [`src/app/services/api-diagnostic.service.ts`](src/app/services/api-diagnostic.service.ts), modal de error en [`api-error-modal`](src/app/shared/api-error-modal/) y fallback a datos locales sin congelar la interfaz. |
-| **7** | **Elemento multimedia** | ✅ **Cumplido** | **Triple componente multimedia:**<br>1. *Audio y Voz IA:* Reproductor multimedia con Web Speech API y Web Audio API con ecualizador animado por CSS en [`src/app/tab3/tab3.page.html`](src/app/tab3/tab3.page.html).<br>2. *Visualización Gráfica Interactiva:* Gráfico comparativo de líneas vs proyección IA y barra de distribución de probabilidades Over/Under en Tab 3.<br>3. *Foto/Avatar:* Selector multimedia de foto de perfil y avatar con almacenamiento local en [`src/app/tab1/tab1.page.html`](src/app/tab1/tab1.page.html). |
-| **8** | **Interfaz funcional** | ✅ **Cumplido** | Navegación por tabs (Sesión, Usuarios, Oráculo, Origen) 100% responsiva para móvil y escritorio con feedback visual (`LoadingController`, spinners, badges, toasts). |
-| **9** | **Repositorio** | ✅ **Cumplido** | Repositorio Git estructurado en [`https://github.com/RicardoCR72/MyApp.git`](https://github.com/RicardoCR72/MyApp.git) con historial limpio y `.gitignore` configurado. |
-| **10** | **APK/demostración** | ✅ **Cumplido** | Instalador Android compilado ubicado en [`apk/app-debug.apk`](apk/app-debug.apk) con guía de instalación y guion de demostración en [`apk/README.md`](apk/README.md) y [`ENTREGA_ELEMENTO_MULTIMEDIA_IA.md`](ENTREGA_ELEMENTO_MULTIMEDIA_IA.md). |
-| **11** | **Documentación de endpoints** | ✅ **Cumplido** | Documentación exhaustiva de endpoints, métodos, headers, request/response body, códigos HTTP y ejemplos cURL en [`docs/documentacion-endpoints.md`](docs/documentacion-endpoints.md). |
-| **12** | **Bitácora de IA** | ✅ **Cumplido** | Registro cronológico integral de co-programación con prompts, desafíos técnicos, validación humana y conclusiones en [`BITACORA_IA.md`](BITACORA_IA.md) y [`docs/bitacora-ia.md`](docs/bitacora-ia.md). |
+Aplicación móvil híbrida multiplataforma evolucionada desde la versión 1.0 hasta la **versión 3.0**, integrando arquitectura Cliente-Servidor REST, persistencia local resiliente, operación offline con recuperación de conexión, multimedia interactivo, geolocalización satelital con **Leaflet + Leafmap (Python)**, laboratorio de **sensores físicos MEMS** y un **motor reactivo de comportamiento dependiente del contexto**.
 
 ---
 
-## Vistas implementadas
+## 📋 Matriz de Cumplimiento de Requisitos — Versión 3.0 (22/22)
 
-1. **Login (`/login`)**: valida credenciales contra la API PHP, guarda el token y protege las rutas internas.
-2. **Sesión (`/tabs/tab1`)**: muestra la cuenta autenticada y permite cerrar sesión.
-3. **Usuarios (`/tabs/tab2`)**: lista, crea, edita parcialmente y elimina usuarios mediante la API REST.
-4. **Oráculo deportivo (`/tabs/tab3`)**: consulta predicciones reales de MLB y NFL almacenadas en XAMPP.
+| # | Requisito v3.0 | Estado | Implementación y Evidencia en el Repositorio |
+| :-: | :--- | :-: | :--- |
+| **1** | **Ionic + Angular + TypeScript** | ✅ | Ionic 9 + Angular 22 con arquitectura modular (`NgModules`) y TypeScript estricto en [`src/app/`](src/app/). |
+| **2** | **Navegación** | ✅ | Rutas protegidas con `AuthGuard` (`/login`) y navegación por 5 pestañas en [`tabs.page.html`](src/app/tabs/tabs.page.html) (`Sesión`, `Usuarios`, `Oráculo`, `Mapa`, `Contexto`). |
+| **3** | **Persistencia local** | ✅ | `@capacitor/preferences` mediante [`CacheService`](src/app/services/cache.service.ts), [`AuthService`](src/app/services/auth.service.ts) y [`ConnectionService`](src/app/services/connection.service.ts). |
+| **4** | **CRUD** | ✅ | Operaciones Create (`POST`), Read (`GET`), Update (`PUT`/`PATCH`) y Delete (`DELETE`) en [`UserService`](src/app/services/user.service.ts) y [`Tab2Page`](src/app/tab2/tab2.page.ts). |
+| **5** | **Arquitectura Cliente-Servidor** | ✅ | Cliente móvil Capacitor en [`src/`](src/) conectado a servidor web REST PHP/Apache/MySQL en [`backend/php-api/`](backend/php-api/) y generador Python en [`backend/`](backend/). |
+| **6** | **API REST** | ✅ | Endpoints JSON con autenticación Bearer Token (`login.php`, `users.php`, `predictions.php`). Documentados en [`docs/documentacion-endpoints.md`](docs/documentacion-endpoints.md). |
+| **7** | **Base de datos remota** | ✅ | Esquema relacional MySQL/MariaDB con sentencias preparadas PDO en [`backend/php-api/database.sql`](backend/php-api/database.sql) (`users`, `auth_tokens`, predicciones). |
+| **8** | **Trabajo offline** | ✅ | Service Worker PWA ([`ngsw-config.json`](ngsw-config.json)), caché local en Preferences, datasets embebidos en `src/assets/data/` y Regla 2 de resiliencia offline. |
+| **9** | **Recuperación de conexión** | ✅ | [`SyncService`](src/app/services/sync.service.ts) + [`NetworkService`](src/app/services/network.service.ts) + `@capacitor/network` con listeners `online`/`offline` y re-sincronización automática. |
+| **10** | **Multimedia** | ✅ | Narrador de voz/audio IA (`Web Speech API` + `Web Audio API` con ecualizador animado) y gráficas interactivas en [`Tab3Page`](src/app/tab3/tab3.page.html); selector de avatar/foto persistente en [`Tab1Page`](src/app/tab1/tab1.page.html). |
+| **11** | **Geolocalización** | ✅ | [`GeoService`](src/app/services/geo.service.ts) con GPS real (`enableHighAccuracy`), fórmula de Haversine y mapa dual **Leaflet + Leafmap (Python)** en [`Tab4Page`](src/app/tab4/tab4.page.ts) y [`backend/generate_leafmap.py`](backend/generate_leafmap.py). |
+| **12** | **Al menos un sensor** | ✅ | 4 capacidades físicas en [`SensorService`](src/app/services/sensor.service.ts): Acelerómetro 3 ejes (60 Hz), Giroscopio con nivel de burbuja 3D, Motor Háptico con detector de sacudida (*shake*) y Sensor de Batería. |
+| **13** | **Comportamiento dependiente del contexto** | ✅ | [`ContextRulesService`](src/app/services/context-rules.service.ts) con 4 variables de contexto, 3 reglas de decisión (*Fan Zone VIP*, *Resiliencia Offline*, *Eco-Ahorro OLED*) y probador interactivo en [`Tab5Page`](src/app/tab5/tab5.page.html). |
+| **14** | **Manejo de permisos** | ✅ | Permisos `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` en `AndroidManifest.xml`, solicitud proactiva y estados reactivos (`idle` → `requesting` → `granted` / `denied`). |
+| **15** | **Manejo de errores** | ✅ | [`ApiDiagnosticService`](src/app/services/api-diagnostic.service.ts), [`ApiErrorModalService`](src/app/services/api-error-modal.service.ts), captura de códigos `GeolocationPositionError` (1, 2, 3) y fallbacks transparentes a Web APIs/caché. |
+| **16** | **Repositorio Git con historial** | ✅ | Historial evolutivo completo desde v1.0 hasta `v3.0.0` en GitHub (`RicardoCR72/MyApp`). |
+| **17** | **APK instalable** | ✅ | Binario Android compilado con Gradle/Capacitor 8 en [`apk/app-debug.apk`](apk/app-debug.apk) (`MiApp-GeoSport.apk`). |
+| **18** | **Video demostrativo** | ✅ | Guion de demostración integral v3.0 en [`docs/evidencias-entrega.md`](docs/evidencias-entrega.md). |
+| **19** | **README técnico** | ✅ | Este documento (arquitectura, instalación, endpoints, sensores, reglas y verificación). |
+| **20** | **Diagrama de arquitectura** | ✅ | Diagrama integral v3.0 incluido abajo y detallado en [`docs/arquitectura-v3.md`](docs/arquitectura-v3.md). |
+| **21** | **Evidencias de pruebas** | ✅ | Suite unitaria Vitest, pruebas funcionales de escenarios y tabla de errores/correcciones en [`docs/evidencias-entrega.md`](docs/evidencias-entrega.md) y [`Reporte_Final_Proyecto_Integrado.pdf`](Reporte_Final_Proyecto_Integrado.pdf). |
+| **22** | **Bitácora de desarrollo impulsado por IA** | ✅ | Registro cronológico completo (Fases 1 a 9, prompts, validación y ejemplo de código incorrecto corregido) en [`BITACORA_IA.md`](BITACORA_IA.md). |
 
-## Tecnologías
+---
 
-- Ionic 9
-- Angular 22 con NgModules
-- Axios
-- PHP 8.2 con PDO
-- MariaDB/MySQL
-- Capacitor
-- Capacitor Preferences para persistencia local y caché de datos
-- Angular Service Worker para almacenar la interfaz y permitir recargas offline
+## 🏗️ Diagrama de Arquitectura — Versión 3.0
 
-## Estructura relevante
+```mermaid
+flowchart TB
+    subgraph Device["📱 Dispositivo Móvil Android / PWA (Ionic 9 + Angular 22 + Capacitor 8)"]
+        subgraph UI["Capa de Presentación (5 Tabs + Login)"]
+            Login["LoginPage<br/>Auth + Modo Demo + IP Dinámica"]
+            T1["Tab 1 · Sesión<br/>Perfil + Avatar Multimedia"]
+            T2["Tab 2 · Usuarios<br/>CRUD Completo"]
+            T3["Tab 3 · Oráculo<br/>Gráficas + Voz/Audio IA"]
+            T4["Tab 4 · Mapa<br/>Leaflet + Leafmap Python"]
+            T5["Tab 5 · Contexto<br/>Reglas + Sensores MEMS + Radar"]
+        end
 
-```text
-src/app/
-├── login/                 Vista de autenticación
-├── tab1/                  Información de sesión
-├── tab2/                  Administración de usuarios
-├── tab3/                  Inicio del Oráculo MLB
-└── services/
-    ├── auth.service.ts    Login, token y sesión
-    ├── auth.guard.ts      Protección de rutas
-    ├── user.service.ts    Consumo del CRUD de usuarios
-    └── oracle.service.ts  Predicciones MLB y NFL
+        subgraph Core["Capa de Servicios Reactivos (RxJS)"]
+            AuthSvc["AuthService / AuthGuard"]
+            ApiSvc["ApiClientService (Axios)<br/>+ ApiDiagnostic / ErrorModal"]
+            UserSvc["UserService (CRUD)"]
+            OracleSvc["OracleService"]
+            SyncSvc["SyncService + NetworkService"]
+            GeoSvc["GeoService (GNSS + Haversine)"]
+            SensorSvc["SensorService (MEMS + Debounce)"]
+            RulesSvc["ContextRulesService<br/>combineLatest() → R1, R2, R3"]
+        end
 
-backend/php-api/
-├── config/database.php    Conexión PDO
-├── models/User.php        Modelo utilizado por el login
-├── login.php              Inicio de sesión
-├── users.php              CRUD REST de usuarios
-├── predictions.php        Consulta e importación del Oráculo
-├── python/
-│   └── sync_oracle.py     Sincroniza salidas Python con XAMPP
-└── database.sql           Estructura y carga inicial
+        subgraph Local["Persistencia, PWA y Hardware Nativo"]
+            Pref[("@capacitor/preferences<br/>CacheService + Token + IP")]
+            SW["Angular Service Worker<br/>(ngsw-config.json)"]
+            CapHW["Capacitor Plugins + Web Fallbacks<br/>Network · Motion · Haptics · Geolocation · Battery"]
+        end
+    end
+
+    subgraph Backend["☁️ Servidor Backend & Geoinformática"]
+        PHP["API REST PHP 8 (PDO + CORS)<br/>login.php · users.php · predictions.php"]
+        DB[("Base de Datos MySQL/MariaDB<br/>users · auth_tokens · predictions")]
+        PyLeaf["Python Geoinformática<br/>backend/generate_leafmap.py<br/>(leafmap + Esri ArcGIS Tiles)"]
+    end
+
+    UI --> Core
+    AuthSvc & UserSvc & OracleSvc --> ApiSvc
+    SyncSvc --> Pref
+    ApiSvc -- "HTTP / JSON + Bearer Token" --> PHP
+    PHP --> DB
+    GeoSvc & SensorSvc & SyncSvc --> CapHW
+    GeoSvc & SensorSvc --> RulesSvc
+    T4 -. "iframe seguro" .-> PyLeaf
+    UI --> SW
 ```
 
-## Instalación del frontend
+---
 
+## 🧠 Motor de Reglas de Comportamiento Dependiente del Contexto
+
+El servicio [`ContextRulesService`](src/app/services/context-rules.service.ts) combina en tiempo real (`combineLatest`) **4 variables de contexto** (*Geocerca de estadio ≤ 5 km*, *Conectividad de Red*, *Nivel de Batería/Cargador* e *Inercia del Acelerómetro*) para disparar **3 reglas de decisión**:
+
+1. **Regla 1 · Modo Fan Estadio (VIP):** `insideZone (<= 5 km) ∧ isOnline` → Desbloquea la *Fan Zone VIP*, estadísticas de aforo en vivo y botón de *Check-in Presencial* con confirmación háptica.
+2. **Regla 2 · Resiliencia Offline:** `!isOnline` → Suspende tráfico HTTP externo, activa banner de operación fuera de línea y habilita brújula trigonométrica local con caché de sedes.
+3. **Regla 3 · Modo Eco-Ahorro Inteligente:** `batteryLevel <= 20% ∧ !isCharging` → Activa tema Black OLED, suspende muestreo de 60 Hz de sensores MEMS y reduce el sondeo GPS a modo pasivo.
+
+---
+
+## 🚀 Instalación, Ejecución y Compilación
+
+### 1. Frontend (Web / PWA)
 ```bash
 npm install
-ionic serve
+npm start                # Servidor de desarrollo en http://0.0.0.0:8100
+npm run lint             # Análisis estático ESLint
+npm test -- --watch=false # Pruebas unitarias Vitest
+npm run build:pwa        # Compilación de producción con Service Worker
 ```
 
-Después de instalar dependencias o al preparar Android/iOS, sincronizar Capacitor:
-
+### 2. Compilación Android (APK con Capacitor 8)
 ```bash
-npx cap sync
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+# APK generado en: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Persistencia
+### 3. Backend REST (PHP / MySQL en XAMPP)
+1. Copiar `backend/php-api/` en `C:\xampp\htdocs\miapp-api`.
+2. Iniciar **Apache** y **MySQL** en XAMPP.
+3. Importar `backend/php-api/database.sql` en phpMyAdmin.
+4. Configurar la IP de tu servidor directamente desde la pantalla de Login (`ConnectionService`).
 
-- `users` y `auth_tokens` permanecen en MySQL/MariaDB mediante la API PHP.
-- El token, el usuario autenticado y la expiración se almacenan con Capacitor Preferences.
-- Los últimos usuarios y predicciones MLB/NFL se almacenan temporalmente en Preferences y se muestran si la API queda fuera de línea.
-- La aplicación escucha eventos `online`/`offline`, genera diagnósticos de Axios y muestra mensajes o modales según el fallo.
-- La evidencia y pasos de prueba están en `PRUEBA_SIN_CONEXION.md`; los problemas y soluciones están en `BITACORA_CONECTIVIDAD.md`.
-- `AuthService.initialize()` restaura la sesión antes de evaluar las rutas protegidas.
-- Una sesión vencida o el botón **Cerrar sesión** eliminan los valores persistentes.
-
-La guía de demostración está en [`docs/persistencia-preferences.md`](docs/persistencia-preferences.md).
-
-La IP de la API se escribe en el Login y se guarda como JSON mediante `ConnectionService` y Preferences. Todas las pantallas construyen sus endpoints desde esa misma configuración.
-
-## Prueba PWA sin conexión
-
-El modo offline completo requiere una compilación de producción; `ionic serve` es un servidor de desarrollo y no es la prueba correcta del Service Worker.
-
+### 4. Generación de Mapa Satelital con Leafmap (Python)
 ```bash
-npm run build:pwa
-npm run serve:pwa
+pip install leafmap folium
+python backend/generate_leafmap.py
 ```
-
-Abrir `http://localhost:8100`, esperar a que el Service Worker aparezca como activado en DevTools y recargar una vez con conexión. Después seleccionar **Network → Offline** y actualizar la página. La interfaz se obtiene del Service Worker y Usuarios/Oráculo usan las copias guardadas en Preferences.
-
-La configuración de la PWA está en:
-
-```text
-ngsw-config.json
-src/app/app.module.ts
-src/assets/manifest.webmanifest
-```
-
-## Instalación del backend
-
-1. Copiar el contenido de `backend/php-api` en `C:\xampp\htdocs\miapp-api`.
-2. Encender Apache y MySQL desde XAMPP.
-3. Importar `backend/php-api/database.sql` desde phpMyAdmin.
-4. Verificar `http://localhost/miapp-api/login.php`.
-
-## API
-
-| Método | Endpoint | Descripción |
-|---|---|---|
-| POST | `/login.php` | Autenticar y obtener token |
-| GET | `/users.php` | Listar usuarios |
-| GET | `/users.php?id=1` | Obtener un usuario |
-| POST | `/users.php` | Crear usuario |
-| PUT | `/users.php?id=1` | Reemplazar usuario |
-| PATCH | `/users.php?id=1` | Actualizar campos específicos |
-| DELETE | `/users.php?id=1` | Eliminar usuario |
-| OPTIONS | `/users.php` | Preflight CORS |
-| GET | `/predictions.php?sport=MLB` | Consultar predicciones MLB |
-| GET | `/predictions.php?sport=NFL` | Consultar predicciones NFL |
-| POST | `/predictions.php` | Importar resultados de los modelos |
-
-El CRUD requiere un usuario administrador y el encabezado:
-
-```http
-Authorization: Bearer TOKEN_GENERADO_EN_LOGIN
-```
-
-## Modelo inicial de datos
-
-El modelo entidad-relación y la descripción de campos están disponibles en [`docs/modelo-datos.md`](docs/modelo-datos.md). Incluye usuarios, sesiones, partidos, ejecuciones y predicciones.
-
-## Sincronización del Oráculo
-
-La guía completa está en [`docs/integracion-oraculo.md`](docs/integracion-oraculo.md). Ejemplo para NFL:
-
-```bat
-set ORACLE_USERNAME=admin
-set ORACLE_PASSWORD=password
-python backend\\python\\sync_oracle.py ^
-  --nfl-totals ruta\\nfl_totales.csv ^
-  --nfl-props ruta\\nfl_props.csv
-```
-
-Para MLB, el modelo F5 debe exportar el contrato mostrado en `backend/python/mlb_f5_example.csv`.
-
-El diagrama de las clases principales se encuentra en [`docs/diagrama-clases.md`](docs/diagrama-clases.md).
-
-## Evidencias técnicas
-
-La correspondencia entre cada requisito y los archivos que lo implementan está documentada en [`docs/evidencias-entrega.md`](docs/evidencias-entrega.md).
-
-El documento sobre el uso de inteligencia artificial está disponible en [`docs/uso-ia.md`](docs/uso-ia.md).
-
-## Capturas de ejecución
-
-La guía y los nombres esperados están en [`docs/capturas/README.md`](docs/capturas/README.md). Las capturas deben tomarse con Apache, MySQL e Ionic en ejecución para que reflejen los datos del entorno local.
-
-## Repositorio Git
-
-Para registrar la entrega en un repositorio:
-
-```bash
-git status
-git add .
-git commit -m "feat: agregar usuarios e inicio del Oraculo MLB"
-```
-
-Después se puede enlazar a GitHub y publicar:
-
-```bash
-git remote add origin URL_DEL_REPOSITORIO
-git branch -M main
-git push -u origin main
-```
-
-No deben publicarse contraseñas reales, tokens, archivos `.env` ni respaldos con datos sensibles.
-
 
 ---
 
-## 🗺️ Módulo de Geolocalización Satelital & Leafmap (Entrega Noviembre 2026)
+## 📚 Documentación Técnica del Proyecto
 
-Integración completa del módulo de geolocalización satelital y análisis geoespacial:
-
-| Criterio | Estado | Implementación |
-|---|:---:|---|
-| **Geolocalización Real** | ✅ **Cumplido** | API W3C Geolocation en [`src/app/services/geo.service.ts`](src/app/services/geo.service.ts) con `enableHighAccuracy: true`. |
-| **Solicitud de Permisos** | ✅ **Cumplido** | Permisos `ACCESS_FINE_LOCATION` en AndroidManifest y botón de solicitud reactiva en UI. |
-| **Obtención de Coordenadas** | ✅ **Cumplido** | Latitud, longitud con precisión de 6 decimales, altitud, rumbo y velocidad en vivo. |
-| **Visualización** | ✅ **Cumplido** | HUD digital con grados decimales, sexagesimales DMS y copiado rápido. |
-| **Funcionalidad Basada en Ubicación** | ✅ **Cumplido** | Radar de sedes deportivas con cálculo esférico mediante la **Fórmula de Haversine**, ordenamiento por cercanía, tiempo estimado de viaje y rumbo cardinal en Tab 5. |
-| **Manejo de Errores** | ✅ **Cumplido** | Detección de permisos denegados, sin señal y presets de prueba (Durango, Azteca, AT&T Stadium). |
-| **Integración con Leafmap** | ✅ **Cumplido** | Librería Python `leafmap==0.64.7` con capas satelitales híbridas en [`backend/generate_leafmap.py`](backend/generate_leafmap.py) embebido en Tab 4. |
-| **APK Android Compilado** | ✅ **Cumplido** | Paquete Android ejecutable ubicado en [`apk/app-debug.apk`](apk/app-debug.apk) (5.56 MB). |
+- **Arquitectura integral v3.0:** [`docs/arquitectura-v3.md`](docs/arquitectura-v3.md) y [`docs/cliente-movil-servicio-web.md`](docs/cliente-movil-servicio-web.md)
+- **Documentación de Endpoints REST:** [`docs/documentacion-endpoints.md`](docs/documentacion-endpoints.md)
+- **Evidencias de Pruebas y Guion de Video:** [`docs/evidencias-entrega.md`](docs/evidencias-entrega.md)
+- **Bitácora de Desarrollo Impulsado por IA:** [`BITACORA_IA.md`](BITACORA_IA.md)
+- **Reportes PDF / DOCX consolidados:** [`Reporte_Final_Proyecto_Integrado.pdf`](Reporte_Final_Proyecto_Integrado.pdf), [`Documento_Reglas_Contexto_IA.pdf`](Documento_Reglas_Contexto_IA.pdf), [`Reporte_Geolocalizacion_GeoSport.pdf`](Reporte_Geolocalizacion_GeoSport.pdf)

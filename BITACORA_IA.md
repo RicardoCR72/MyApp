@@ -123,3 +123,41 @@ flowchart TD
 2. **Importancia del Criterio Humano:** Los modelos de IA tienden a proponer librerías externas innecesarias (ej. Chart.js) que introducen incompatibilidades de versiones con Angular 22. La decisión técnica del desarrollador de emplear soluciones nativas (HTML5, CSS y Web APIs estándar) garantizó estabilidad y ligereza en el bundle.
 3. **Mantenibilidad:** El código generado fue refactorizado para mantener coherencia arquitectónica, tipado estricto en TypeScript y separación de responsabilidades.
 
+
+
+---
+
+### Fase 7: Geolocalización Real, Fórmula de Haversine y Leafmap (Python)
+* **Prompt del Desarrollador:**
+  > *"Incorpora geolocalización real a la aplicación con solicitud adecuada de permisos, obtención de latitud/longitud, visualización de coordenadas, funcionalidad basada en ubicación (radar de estadios) y manejo de errores, integrando la librería oficial `leafmap` de Python."*
+* **Aportación de la IA:**
+  * Implementación de `GeoService` con `navigator.geolocation.getCurrentPosition()` (`enableHighAccuracy: true`), cálculo de distancia ortodrómica con la fórmula de Haversine y rumbo cardinal.
+  * Creación de `backend/generate_leafmap.py` usando `leafmap.foliumap` para generar capas satelitales embebidas en `Tab4Page` con conmutador Leaflet/Leafmap.
+* **Desafío / Error Encontrado:**
+  * Los mosaicos públicos de OpenStreetMap devolvían **HTTP 403 Access Blocked** dentro del WebView móvil de Capacitor.
+* **Solución y Validación Humana:**
+  * Se migraron los tiles a los servidores de **Esri ArcGIS** (`World_Street_Map` y `World_Topo_Map`), eliminando el bloqueo 403 y mejorando la nitidez cartográfica.
+
+---
+
+### Fase 8: Laboratorio de Sensores Físicos MEMS y Capacidades de Hardware
+* **Prompt del Desarrollador:**
+  > *"Investiga e implementa sensores físicos con Capacitor/Web APIs (acelerómetro, giroscopio/orientación, vibración háptica y batería), mostrando los datos en tiempo real, explicación del evento y validación en dispositivo."*
+* **Aportación de la IA:**
+  * Creación de `SensorService` con patrón híbrido (`@capacitor/motion`, `@capacitor/haptics` + fallback a `DeviceMotionEvent`, `DeviceOrientationEvent`, `navigator.vibrate`, `navigator.getBattery`).
+  * Nivel de burbuja 3D interactivo con mira telescópica y medidores triaxiales ($X, Y, Z$) a 60 Hz en `Tab5Page`.
+* **Desafío / Ejemplo de Código Incorrecto Sugerido por IA:**
+  * En el primer borrador, el detector de sacudida (*shake*) disparaba `Haptics.impact()` cada vez que `|A| > 15 m/s²` directamente dentro del listener a 60 Hz, saturando el motor vibratorio físico y congelando la interfaz.
+* **Solución y Validación Humana:**
+  * Se refactorizó `processMotionVector()` incorporando una ventana temporal de **debounce de 600 ms** (`SHAKE_DEBOUNCE_MS = 600`), logrando un único pulso háptico atómico y limpio por cada sacudida.
+
+---
+
+### Fase 9: Motor Reactivo de Comportamiento Dependiente del Contexto (v3.0)
+* **Prompt del Desarrollador:**
+  > *"Crea reglas para que el comportamiento de la aplicación cambie dependiendo del contexto (al menos dos variables, tres reglas de decisión, diagrama, código funcional y tres escenarios de prueba)."*
+* **Aportación de la IA:**
+  * Diseño de `ContextRulesService` usando `combineLatest` de RxJS sobre 4 variables ortogonales (*Geocerca ≤ 5 km*, *Conectividad*, *Batería/Cargador* y *Movimiento*).
+  * Implementación de las 3 reglas (*Fan Zone VIP*, *Resiliencia Offline*, *Eco-Ahorro Black OLED*) y un **Probador de Escenarios** en `Tab5Page` más pruebas unitarias automatizadas en `context-rules.service.spec.ts`.
+* **Validación Humana:**
+  * Ejecución de los 3 escenarios en dispositivo físico Android (APK v3.0) y suite Vitest (`12/12` archivos de prueba exitosos).
